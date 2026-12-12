@@ -3,6 +3,10 @@ services:
     environment:
       - OBSERVE_APP_SECRET
       - OBSERVE_APP_KEY
+      - REDIS_URL:redis://redis:6379
+    depends_on:
+      - redis
+
     container_name: mini-back
     build:
       context: .
@@ -10,3 +14,17 @@ services:
     restart: always
     ports:
       - 3000:3000
+
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "require('http').get('http://127.0.0.1:3000/health', r => process.exit(r.statusCode === 200 ? 0 : 1)).on('error', () => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  redis:
+    image: redis:7-alpine

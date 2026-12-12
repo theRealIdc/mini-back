@@ -1,6 +1,8 @@
 dist
 node_module
 test
+.git
+.github
 .dockerignore
 .env
 .env.example
@@ -9,3 +11,4 @@ test
 Dockerfile
 AGENTTS.md
 README.md
+docker-compose.yml
